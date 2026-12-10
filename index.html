@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mortadha Houimeli · Data Engineer & BI</title>
+<meta name="claude:search" content="A one-page personal portfolio for a data engineering and business intelligence student looking for a six-month internship in Europe. Visitors switch between a Data Engineer and a Data Analyst/BI view, read project case studies, browse skills drawn as a star schema, and download a CV. Deep blue bands, white panels and a magenta accent, with an animated data pipeline in the header.">
+<meta name="description" content="Mortadha Houimeli: final-year ERP-BI engineering student at ESPRIT. Data Engineer / Data Analyst-BI, 6-month internship from March/April 2027, open to relocation across Europe.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, recruiter-friendly; a data engineer who ships.
+   IDEA: the page behaves like a data lineage graph: raw sources flow through pipelines into a dashboard, and so does his career.
+   PICTURE: a wide animated DAG in the header (sources, Airflow, dbt staging, marts, Power BI) with packets moving along it.
+   COLOUR and TYPE: oxford blue band, white panels, magenta for results; Red Hat Display + Red Hat Text.
+   LAYOUT: full-bleed blue hero with pipeline under the name, figure row, case studies, star-schema skills, timeline, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#070f26);--panel:light-dark(#f3f5fb,#0e1a3d);--ink:light-dark(#0b1230,#e9edf8);--mute:light-dark(#55607e,#9aa6c6);
+--line:light-dark(#dde2ef,#1f2d57);--blue:#0b1f4b;--blue2:light-dark(#0b1f4b,#050b1e);--mag:#e0115f;--mag2:light-dark(#c20d51,#ff4f8f);--sky:#8fb3ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,44px);font-weight:900;letter-spacing:-.01em}
+h3{font-size:22px;font-weight:700}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.lede{color:var(--mute);max-width:62ch;margin:12px 0 0}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--blue2) 92%,transparent);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{font:900 20px "Red Hat Display";text-decoration:none;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:12px;height:12px;border-radius:50%;background:var(--mag);box-shadow:0 0 0 4px rgba(224,17,95,.25)}
+nav a.l{text-decoration:none;opacity:.82;font-weight:500;padding:8px 0}nav a.l:hover{opacity:1}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;font:700 15px "Red Hat Text";text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:var(--mag);color:#fff}.btn.o{border-color:rgba(255,255,255,.5);color:#fff;background:transparent}
+.btn.k{border-color:var(--line);color:var(--ink);background:var(--bg)}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px}
+/* hero */
+.hero{background:var(--blue2);color:#fff;padding-bottom:0;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 85% 0%,rgba(143,179,255,.18),transparent 70%),radial-gradient(600px 300px at 5% 100%,rgba(224,17,95,.16),transparent 70%)}
+.hero .wrap{position:relative}
+.chip{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:14px}
+.chip b{width:8px;height:8px;border-radius:50%;background:#3ee08f;box-shadow:0 0 0 0 rgba(62,224,143,.7);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(62,224,143,0)}100%{box-shadow:0 0 0 0 rgba(62,224,143,0)}}
+.hero h1{font-size:clamp(48px,9vw,112px);font-weight:900;letter-spacing:-.025em;margin:22px 0 8px}
+.hero h1 span{display:block;color:var(--sky);font-size:.42em;font-weight:700;letter-spacing:0;margin-top:10px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.pitch{font-size:19px;line-height:1.55;color:#d6def4;max-width:60ch;margin:0}
+.seg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:4px;margin:0 0 18px;border:1px solid rgba(255,255,255,.14)}
+.seg button{min-height:40px;border:0;border-radius:999px;padding:0 16px;background:transparent;color:#cfd8f3;font:700 14px "Red Hat Text";cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--blue)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:15px;color:#c3cdea}
+.facts li{display:flex;gap:10px}.facts svg{flex:none;margin-top:3px}
+.dag{position:relative;height:clamp(240px,26vw,320px);margin-top:44px;border-top:1px solid rgba(255,255,255,.12)}
+.dag svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:#8e9cc4;padding:10px 0 18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--bg)}
+.figs div{padding:26px 24px;border-inline-start:1px solid var(--line)}.figs div:first-child{border:0}
+.figs strong{display:block;font:900 clamp(34px,4vw,48px)/1 "Red Hat Display";color:var(--mag2)}
+.figs span{color:var(--mute);font-size:15px;display:block;margin-top:8px}
+/* projects */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:34px}
+.proj{display:grid;gap:22px}
+.card{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:var(--bg);scroll-margin-top:90px}
+.card .row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+.card.has{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.card.has .row{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.card.has .viz{min-height:0;padding:20px 26px}.card.has .flow{flex-direction:row;flex-wrap:wrap;gap:6px 14px}.card.has .flow div{padding:2px 0;font-size:13.5px}.card.has .flow div::after{display:none}
+
+.gal{position:relative;background:#050b1e;display:block}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}
+.shots figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.shots button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.card.has .gal{display:flex;flex-direction:column;justify-content:center;padding-top:30px}
+.shots figcaption{color:#c3cdea;font-size:14px;padding:12px 120px 18px 18px;min-height:64px}
+.gnav{position:absolute;right:14px;bottom:10px;display:flex;gap:8px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--blue);font:700 18px "Red Hat Text";cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.dots{position:absolute;top:14px;right:14px;display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}.dots i.on{background:var(--mag);width:22px;border-radius:9px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.links .btn{min-height:40px;font-size:14px;padding:0 16px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}dialog::backdrop{background:rgba(3,7,20,.88)}
+dialog img{display:block;max-width:96vw;max-height:88vh;border-radius:12px}dialog p{color:#fff;margin:10px 0 0;text-align:center}
+dialog button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font:700 20px "Red Hat Text";cursor:pointer}
+.card .viz{background:var(--blue2);color:#fff;padding:26px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;position:relative;min-height:280px}
+.card .viz small{color:#9fb0dc;font-size:13px}
+.flow{display:flex;flex-direction:column;gap:0;position:relative}
+.flow div{display:flex;align-items:center;gap:12px;padding:8px 0;position:relative;font-weight:500;font-size:15px}
+.flow div::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--c,#8fb3ff);flex:none;z-index:1}
+.flow div:not(:last-child)::after{content:"";position:absolute;left:6px;top:28px;height:calc(100% - 12px);width:2px;background:linear-gradient(#8fb3ff55,#8fb3ff22)}
+.flow div:last-child::before{background:var(--mag);border-radius:50%}
+.card .body{padding:clamp(22px,3vw,36px)}
+.meta{display:flex;gap:8px 16px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin:6px 0 14px}
+.card ul{margin:0;padding-inline-start:18px;display:grid;gap:8px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{font:500 13px "Red Hat Mono",monospace;padding:4px 10px;border-radius:8px;background:var(--panel);border:1px solid var(--line)}
+.hl{color:var(--mag2);font-weight:700}
+/* skills star schema */
+.alt{background:var(--panel)}
+.star{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,4vw,64px) clamp(16px,4vw,56px);margin-top:10px}
+.star svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.tbl{position:relative;z-index:1;background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px -18px rgba(11,31,75,.4)}
+.tbl h4{margin:0;padding:10px 14px;font:500 14px "Red Hat Mono",monospace;background:var(--blue);color:#fff;display:flex;justify-content:space-between}
+.tbl h4 em{font-style:normal;color:#9fb0dc}
+.tbl p{margin:0;padding:12px 14px;display:flex;flex-wrap:wrap;gap:6px}
+.tbl p span{font-size:14px;padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
+.tbl.fact{align-self:center}.tbl.fact h4{background:var(--mag)}
+.tbl.fact p{display:block;font-size:15px;color:var(--mute)}
+/* timeline */
+.tl{display:grid;gap:0;position:relative;margin-top:10px}
+.tl article{display:grid;grid-template-columns:180px 28px minmax(0,1fr);gap:0 18px;padding-bottom:34px}
+.tl .when{font-weight:700;text-align:right;padding-top:2px;white-space:nowrap}
+.tl .dot{position:relative}.tl .dot::before{content:"";position:absolute;left:8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--mag);box-shadow:0 0 0 5px color-mix(in srgb,var(--mag) 20%,transparent)}
+.tl .dot::after{content:"";position:absolute;left:14px;top:26px;bottom:-34px;width:2px;background:var(--line)}
+.tl article:last-child .dot::after{display:none}
+.tl .org{color:var(--mute);margin:4px 0 10px}
+.tl ul{margin:0;padding-inline-start:18px;display:grid;gap:6px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:40px}
+.edu div{border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--bg)}
+.edu b{display:block;font:700 18px "Red Hat Display";margin-bottom:6px}.edu span{color:var(--mute);font-size:15px}
+.lang{display:grid;gap:10px;margin-top:8px}
+.lang div{display:grid;grid-template-columns:76px minmax(0,1fr) 28px;align-items:center;gap:10px;font-size:14px}
+.lang i{height:8px;border-radius:9px;background:var(--line);position:relative;overflow:hidden}.lang i::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--mag)}
+/* contact */
+.contact{background:var(--blue2);color:#fff}
+.contact h2{font-size:clamp(36px,6vw,72px)}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.cgrid a,.cgrid button{display:block;text-align:left;text-decoration:none;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:20px;min-height:100px;font:inherit;cursor:pointer;transition:background .2s}
+.cgrid a:hover,.cgrid button:hover{background:rgba(255,255,255,.12)}
+.cgrid small{display:block;color:#9fb0dc;font-size:13px;margin-bottom:6px}.cgrid b{overflow-wrap:anywhere}
+footer{background:var(--blue2);color:#8e9cc4;font-size:14px;border-top:1px solid rgba(255,255,255,.1);padding:22px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:900px){.hgrid,.card .row,.card.has{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.edu{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+@media(max-width:640px){.star{grid-template-columns:minmax(0,1fr)}.star svg.lines{display:none}.tbl.fact{order:-1}.tl article{grid-template-columns:20px minmax(0,1fr)}.tl .when{grid-column:2;text-align:left;order:-1}.tl .dot{grid-row:1/3;grid-column:1}.tl .dot::before{left:2px}.tl .dot::after{left:8px}.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>Mortadha Houimeli</a>
+  <a class="l" href="#work">Work</a><a class="l" href="#skills">Skills</a><a class="l" href="#experience">Experience</a><a class="l" href="#contact">Contact</a>
+  <a class="btn p" id="navcv" href="Mortadha_Houimeli_CV_Data_Engineer.pdf" target="_blank" rel="noopener">Download CV</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="chip"><b></b>Open to a 6-month internship · March/April 2027 · Anywhere in Europe</div>
+  <h1>Mortadha Houimeli<span id="role">Data Engineer · end-of-studies internship</span></h1>
+  <div class="hgrid">
+    <div>
+      <div class="seg" role="group" aria-label="Choose a profile">
+        <button type="button" data-v="de" aria-pressed="true">Data Engineer</button>
+        <button type="button" data-v="bi" aria-pressed="false">Data Analyst / BI</button>
+      </div>
+      <p class="pitch" id="pitch"></p>
+      <div class="ctas">
+        <a class="btn p" href="#work">See the projects</a>
+        <a class="btn o" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <ul class="facts">
+      <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#e0115f" stroke-width="2"/></svg>Final-year engineering student (Master's level), ERP-BI, ESPRIT Tunis</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#e0115f" stroke-width="2"/></svg>English B2 · French B2 · German A1 · Arabic native</li>
+      <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#e0115f" stroke-width="2"/></svg>Willing to relocate; ESPRIT tripartite agreement supports the trainee visa</li>
+    </ul>
+  </div>
+  <div class="dag" id="dag" aria-label="Diagram of a data pipeline: sources flow through Airflow and dbt into a star schema and Power BI dashboards"><svg></svg></div>
+  <div class="cap"><span>How I build: raw data in, trusted dashboards out.</span><span>Click a stage to jump to the project that uses it.</span></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="figs">
+    <div><strong>100K+</strong><span>synthetic banking records generated for KYC, risk and security analytics</span></div>
+    <div><strong>20+</strong><span>DAX measures for compliance and risk KPIs at BH Bank</span></div>
+    <div><strong>3</strong><span>end-to-end data platforms, from ingestion to Power BI</span></div>
+    <div><strong>194th</strong><span>nationally in the Tunisian engineering school entrance exam</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <div class="head"><div><h2>Selected work</h2><p class="lede">Each project is a pipeline I designed and shipped. Browse the real dashboards, then see how the data moves through it.</p></div>
+  <a class="btn k" href="https://github.com/MortadhaHM" target="_blank" rel="noopener">GitHub profile →</a></div>
+  <div class="proj" id="proj"></div>
+</div></section>
+
+<section class="band alt" id="skills"><div class="wrap">
+  <div class="head"><div><h2>Skills, modelled as a star schema</h2><p class="lede">The way I'd design it in a warehouse: one fact at the centre, every toolset a dimension around it.</p></div></div>
+  <div class="star" id="star"><svg class="lines"></svg></div>
+</div></section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="head"><div><h2>Experience</h2><p class="lede">Two internships in banking and consulting, on real business data and real stakeholders.</p></div></div>
+  <div class="tl" id="tl"></div>
+  <div class="edu">
+    <div><b>Engineering degree, ERP-BI</b><span>ESPRIT, Tunis · 2024 to 2027 (expected) · Diplôme National d'Ingénieur, Master's level</span></div>
+    <div><b>Preparatory classes</b><span>IPEI El Manar, Tunis · 2022 to 2024 · two-year intensive maths and physics; ranked 194th nationally</span></div>
+    <div><b>Languages</b><div class="lang" id="lang"></div></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+  <h2>Let's talk about your data team.</h2>
+  <p class="lede" style="color:#c3cdea">I'm looking for a 6-month Data Engineering or BI internship starting March/April 2027, anywhere in Europe. I reply within a day.</p>
+  <div class="cgrid">
+    <button type="button" id="copy"><small>Email · click to copy</small><b>mortadhahouimeli@gmail.com</b></button>
+    <a href="https://www.linkedin.com/in/mortadha-houimeli" target="_blank" rel="noopener"><small>LinkedIn</small><b>in/mortadha-houimeli</b></a>
+    <a href="https://github.com/MortadhaHM" target="_blank" rel="noopener"><small>GitHub</small><b>MortadhaHM</b></a>
+    <a href="tel:+21694869027"><small>Phone / WhatsApp</small><b>+216 94 869 027</b></a>
+  </div>
+  <div class="ctas" style="margin-top:28px">
+    <a class="btn p" href="Mortadha_Houimeli_CV_Data_Engineer.pdf" target="_blank" rel="noopener">CV · Data Engineer (PDF)</a>
+    <a class="btn o" href="Mortadha_Houimeli_CV_Data_Analyst_BI.pdf" target="_blank" rel="noopener">CV · Data Analyst / BI (PDF)</a>
+  </div>
+</div></section>
+<dialog id="lb"><button type="button" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<footer><div class="wrap"><span>© 2026 Mortadha Houimeli · Ariana, Tunisia</span><span>Built as a static site, no tracking.</span></div></footer>
+
+<script>
+{
+const V={
+ de:{role:"Data Engineer · end-of-studies internship",cv:"Mortadha_Houimeli_CV_Data_Engineer.pdf",
+  pitch:"I design dimensional warehouses and build the pipelines that feed them: dbt models with tests, Airflow orchestration in Docker, and FastAPI services, all the way to the Power BI report a manager actually opens."},
+ bi:{role:"Data Analyst & BI · end-of-studies internship",cv:"Mortadha_Houimeli_CV_Data_Analyst_BI.pdf",
+  pitch:"I turn messy business data into dashboards people trust: clean models, sharp DAX measures and KPI pages designed for the person reading them, from banking risk and KYC to sales pipelines."}};
+const P=[
+ {id:"mortrack",t:"MorTrack",s:"End-to-end finance data platform",when:"2026 to now",who:"Personal project",
+  flow:["Bank transactions","Airflow + Docker (CeleryExecutor)","dbt staging → marts, with tests","Star schema on Supabase/PostgreSQL","FastAPI + React app","Power BI · 4 pages"],
+  de:["Designed a dimensional warehouse of fact and dimension tables for financial transactions.","Built layered dbt pipelines with automated schema and data-quality tests.","Orchestrated dbt runs with Apache Airflow and Docker Compose on CeleryExecutor.","Migrated the app database to Supabase without losing transaction history."],
+  bi:["Built a 4-page Power BI dashboard with DAX KPIs on spending patterns, cash-flow trends and budget variance.","Modelled the data as a star schema with dbt transformations and data-quality tests.","Automated refreshes with Airflow and Docker so reports stay consistent.","Shipped a full-stack React + FastAPI + Supabase app around it."],
+  tags:["dbt","Airflow","PostgreSQL","Supabase","Docker","FastAPI","React","Power BI"],
+  links:[["Open the live app","https://mortrack.vercel.app/"],["Code on GitHub","https://github.com/MortadhaHM/followApp"]],
+  shots:["Power BI overview: income, spending and savings at a glance","Categories: where the money goes","Time patterns: which days and weeks you spend most","The MorTrack web app: logging transactions","Web app sign-in, dark theme"]},
+ {id:"smartscout",t:"SmartScout",s:"BI, data and MLOps platform",when:"2025 to 2026",who:"Team project · 6 members",
+  flow:["Multi-source data","Talend ETL","Airflow orchestration","PostgreSQL warehouse","MLflow model tracking","Power BI · 3 decision-maker views"],
+  de:["Designed the PostgreSQL data warehouse and built multi-source Talend ETL pipelines, orchestrated with Airflow.","Integrated backend services with FastAPI and Docker, automated workflows with n8n.","Built the MLflow interface that tracks the team's models, metrics and experiments."],
+  bi:["Built Power BI dashboards with strategic KPIs tailored to three decision-maker profiles.","Designed the PostgreSQL warehouse and the Talend ETL feeding it, orchestrated with Airflow.","Built the MLflow interface presenting the models' evaluation metrics."],
+  tags:["Talend","Airflow","PostgreSQL","MLflow","FastAPI","Docker","n8n","Power BI"],
+  links:[["Team repository on GitHub","https://github.com/MedDhiaChaabene/Esprit-PABI-4ERPBI2-2526-SmartScout"]],
+  shots:["Treasurer view: budget, expenses and top activities","Decisions and forecast: action plan with projected impact","Chief of group view: units, members and activities by season","Unit leader view: participation, fidelity and gender parity","Members and leaders overview"]},
+ {id:"bhbank",t:"Banking risk & KYC monitor",s:"BH Bank internship project",when:"Jul to Aug 2026",who:"BH Bank, Tunis",
+  flow:["Python: 100K+ synthetic records","4 linked datasets: KYC, security, alerts, risk","Power BI relational model","20+ DAX measures","5-page dashboard","Embedded in Angular/Node.js app"],
+  de:["Generated 100K+ synthetic banking records in Python across four interconnected datasets.","Built the relational model in Power BI and 20+ DAX measures for compliance, security and risk.","Embedded the published dashboard in a standalone Angular/Node.js web app."],
+  bi:["Developed 20+ DAX KPIs: connection-failure rates, KYC compliance rates, risk-weighted transaction volumes.","Designed a 5-page interactive dashboard with KPI monitoring, risk analysis and maps.","Built the data behind it: 100K+ synthetic records across four linked datasets in Python."],
+  tags:["Python","pandas","Power BI","DAX","Angular","Node.js"],
+  links:[["Code on GitHub","https://github.com/MortadhaHM/bh-bank-powerbi-embed"]],
+  shots:["Security and compliance control centre","Access security: connections by country and failure rate","Security alerts by risk level","KYC compliance and client risk matrix","Risk transactions by country, channel and month"]},
+ {id:"price",t:"Data Price Analytics",s:"Multi-vendor price comparison",when:"2025 to 2026",who:"ESPRIT",
+  flow:["Vendor price files","SSIS ETL","SQL Server warehouse","SSAS OLAP cubes","Power BI benchmarking"],
+  de:["Designed a SQL Server warehouse for multi-vendor price analysis.","Built SSIS ETL pipelines and SSAS OLAP cubes on top of it."],
+  bi:["Built Power BI dashboards for supplier benchmarking, price comparison and price evolution.","Backed them with a SQL Server warehouse, SSIS ETL and SSAS cubes."],
+  tags:["SQL Server","SSIS","SSAS","Power BI","Excel"]}];
+const S=[
+ ["dim_pipelines",["SQL","dbt","Apache Airflow","Talend","SSIS","ETL/ELT","Data quality tests"]],
+ ["dim_modelling",["Dimensional modelling","Star schema","Data warehousing","SSAS/OLAP"]],
+ ["dim_databases",["PostgreSQL","SQL Server","Oracle","MySQL","Supabase"]],
+ ["dim_bi",["Power BI","DAX","Power Query","KPI design","Excel"]],
+ ["fact_mortadha","I model data the way I'd model a business: one clear fact, clean dimensions, tested joins."],
+ ["dim_code",["Python (pandas)","FastAPI","REST APIs","Node.js","React","Angular"]],
+ ["dim_devops",["Docker","Docker Compose","Git/GitHub","Linux/Bash","n8n"]],
+ ["dim_ml_ai",["MLflow","scikit-learn","LLMs, embeddings, RAG (foundations)"]],
+ ["dim_domains",["Banking: KYC, risk, compliance","CRM analytics (Salesforce)","Personal finance"]]];
+const E=[
+ {w:"Jul to Aug 2026",t:"Data & Full-Stack Development Intern",o:"BH Bank · Tunis",b:["Generated 100K+ synthetic banking records across four linked datasets (KYC, security, alerts, risk).","Built the Power BI data model and 20+ DAX measures for compliance, security and risk KPIs.","Delivered a 5-page dashboard embedded in an Angular/Node.js application."]},
+ {w:"Jul to Aug 2025",t:"Salesforce CRM & Analytics Intern",o:"Talan Tunisia · Tunis",b:["Built reports and dashboards tracking leads, sales pipelines and conversion.","Improved the lead-to-opportunity lifecycle with validation rules, duplicate detection and access controls.","Automated lead assignment and follow-ups with Flow Builder."]}];
+const L=[["English","B2",68],["French","B2",68],["German","A1",18],["Arabic","Native",100]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+let view="de";const lb=document.getElementById("lb"),lbI=lb.querySelector("img"),lbC=lb.querySelector("p");
+lb.querySelector("button").addEventListener("click",()=>lb.close());lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+const proj=document.getElementById("proj");
+function renderProj(){proj.innerHTML=P.map(p=>`<article class="card${p.shots?" has":""}" id="${p.id}">
+ ${p.shots?`<div class="gal"><div class="shots" tabindex="0" aria-label="${esc(p.t)} screenshots">${p.shots.map((c,i)=>`<figure><button type="button" data-src="${p.id}-${i+1}.webp" data-cap="${esc(c)}"><img src="${p.id}-${i+1}.webp" alt="${esc(p.t)}: ${esc(c)}" loading="${i?"lazy":"eager"}" width="1600" height="860"></button><figcaption>${esc(c)}</figcaption></figure>`).join("")}</div>
+ <div class="dots">${p.shots.map((c,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>
+ <div class="gnav"><button type="button" data-d="-1" aria-label="Previous screenshot">←</button><button type="button" data-d="1" aria-label="Next screenshot">→</button></div></div>`:""}
+ <div class="row"><div class="viz"><div><small>Data flow</small><div class="flow">${p.flow.map(f=>`<div>${esc(f)}</div>`).join("")}</div></div></div>
+ <div class="body"><h3>${esc(p.t)}</h3><div class="meta"><span>${esc(p.s)}</span><span>${esc(p.who)}</span><span>${esc(p.when)}</span></div>
+ <ul>${p[view].map(b=>`<li>${esc(b).replace(/(\d+K?\+)/,'<span class="hl">$1</span>')}</li>`).join("")}</ul>
+ <div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join("")}</div>
+ ${p.links?`<div class="links">${p.links.map(([t,u],i)=>`<a class="btn ${i?"k":"p"}" href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>`:""}</div></div></article>`).join("");
+ proj.querySelectorAll(".gal").forEach(g=>{const sc=g.querySelector(".shots"),dots=[...g.querySelectorAll(".dots i")];
+  const cur=()=>Math.round(sc.scrollLeft/sc.clientWidth);
+  const go=d=>{const n=(cur()+d+dots.length)%dots.length;sc.scrollTo({left:n*sc.clientWidth,behavior:"smooth"})};
+  g.querySelectorAll(".gnav button").forEach(b=>b.addEventListener("click",()=>go(+b.dataset.d)));
+  sc.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}});
+  sc.addEventListener("scroll",()=>{const c=cur();dots.forEach((d,i)=>d.classList.toggle("on",i===c))},{passive:true});
+  sc.querySelectorAll("figure button").forEach(b=>b.addEventListener("click",()=>{lbI.src=b.dataset.src;lbI.alt=b.dataset.cap;lbC.textContent=b.dataset.cap;lb.showModal()}))})}
+function setView(v){view=v;const d=V[v];
+ document.getElementById("role").textContent=d.role;document.getElementById("pitch").textContent=d.pitch;
+ document.getElementById("navcv").href=d.cv;
+ document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v));
+ renderProj();try{localStorage.setItem("mh-view",v)}catch(e){}}
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.v)));
+let saved="de";try{saved=localStorage.getItem("mh-view")||"de"}catch(e){}
+setView(V[saved]?saved:"de");
+
+const star=document.getElementById("star");
+star.insertAdjacentHTML("beforeend",S.map(([n,v])=>Array.isArray(v)
+ ?`<div class="tbl"><h4>${esc(n)}<em>${v.length}</em></h4><p>${v.map(x=>`<span>${esc(x)}</span>`).join("")}</p></div>`
+ :`<div class="tbl fact"><h4>${esc(n)}<em>PK</em></h4><p>${esc(v)}</p></div>`).join(""));
+const lines=star.querySelector("svg.lines");
+const drawStar=()=>{const r=star.getBoundingClientRect(),t=[...star.querySelectorAll(".tbl")],f=star.querySelector(".fact").getBoundingClientRect();
+ const cx=f.left+f.width/2-r.left,cy=f.top+f.height/2-r.top;
+ lines.innerHTML=t.filter(e=>!e.classList.contains("fact")).map(e=>{const b=e.getBoundingClientRect();return `<line x1="${cx}" y1="${cy}" x2="${b.left+b.width/2-r.left}" y2="${b.top+b.height/2-r.top}" stroke="#e0115f" stroke-opacity=".45" stroke-width="2" stroke-dasharray="6 6"/>`}).join("")};
+const ro1=new ResizeObserver(drawStar);ro1.observe(star);
+
+document.getElementById("tl").innerHTML=E.map(e=>`<article><div class="when">${esc(e.w)}</div><div class="dot"></div><div><h3>${esc(e.t)}</h3><div class="org">${esc(e.o)}</div><ul>${e.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></article>`).join("");
+document.getElementById("lang").innerHTML=L.map(([n,l,w])=>`<div><span>${n}</span><i style="--w:${w}%"></i><span>${l==="Native"?"C2+":l}</span></div>`).join("");
+
+const dag=document.getElementById("dag"),ds=dag.querySelector("svg");
+const N=[{c:0,r:0,t:"Bank & ERP data",to:"bhbank"},{c:0,r:1,t:"APIs & files",to:"price"},{c:0,r:2,t:"Transactions",to:"mortrack"},
+ {c:1,r:.5,t:"Talend / SSIS",to:"smartscout"},{c:1,r:1.5,t:"Airflow",to:"mortrack"},
+ {c:2,r:1,t:"dbt + tests",to:"mortrack"},{c:3,r:1,t:"Star schema",to:"smartscout"},{c:4,r:1,t:"Power BI",to:"bhbank"}];
+const Ed=[[0,3],[1,3],[1,4],[2,4],[3,6],[4,5],[5,6],[6,7]];
+let raf;
+const drawDag=()=>{const W=dag.clientWidth,H=dag.clientHeight,small=W<620;
+ const pad=small?46:80,col=(W-pad*2)/4,row=(H-60)/2;
+ const pos=N.map(n=>({x:pad+n.c*col,y:30+n.r*row}));
+ const path=(a,b)=>{const p=pos[a],q=pos[b],m=(p.x+q.x)/2;return `M${p.x},${p.y} C${m},${p.y} ${m},${q.y} ${q.x},${q.y}`};
+ ds.innerHTML=`<defs><radialGradient id="g"><stop offset="0" stop-color="#ff4f8f"/><stop offset="1" stop-color="#e0115f" stop-opacity="0"/></radialGradient></defs>`
+ +Ed.map(([a,b],i)=>`<path id="e${i}" d="${path(a,b)}" fill="none" stroke="#8fb3ff" stroke-opacity=".35" stroke-width="2"/>`).join("")
+ +Ed.map((e,i)=>`<circle r="${small?4:5}" fill="#ff4f8f"><animateMotion dur="${2.4+(i%3)*.6}s" begin="${(i*.37).toFixed(2)}s" repeatCount="indefinite"><mpath href="#e${i}"/></animateMotion></circle>`).join("")
+ +N.map((n,i)=>{const p=pos[i],last=i===N.length-1,R=small?9:12;
+  const lab=small?n.t.split(" ")[0]:n.t,ty=n.c===0||n.c===4?(p.y+R+18):(p.y-R-10);
+  return `<a href="#${n.to}" class="nd" aria-label="${esc(n.t)}"><circle cx="${p.x}" cy="${p.y}" r="${R*2.2}" fill="url(#g)" opacity="${last?.9:0}"/><circle cx="${p.x}" cy="${p.y}" r="${R}" fill="${last?"#e0115f":"#0b1f4b"}" stroke="${last?"#fff":"#8fb3ff"}" stroke-width="2.5"/><text x="${p.x}" y="${ty}" text-anchor="middle" fill="#e9edf8" font-family="Red Hat Text" font-weight="500" font-size="${small?12:14}">${esc(lab)}</text></a>`}).join("")};
+const ro2=new ResizeObserver(drawDag);ro2.observe(dag);
+
+document.getElementById("copy").addEventListener("click",async e=>{const b=e.currentTarget.querySelector("small");
+ try{await navigator.clipboard.writeText("mortadhahouimeli@gmail.com");b.textContent="Copied to clipboard"}catch(err){b.textContent="Email · select the address to copy"}
+ setTimeout(()=>b.textContent="Email · click to copy",2200)});
+}
+</script>
+</body>
+</html>
