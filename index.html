@@ -168,7 +168,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
       <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#e0115f" stroke-width="2"/></svg>Willing to relocate; ESPRIT tripartite agreement supports the trainee visa</li>
     </ul>
   </div>
-  <div class="dag" id="dag" aria-label="Diagram of a data pipeline: sources flow through Airflow and dbt into a star schema and Power BI dashboards"><svg></svg></div>
+  <div class="dag" id="dag" aria-label="Diagram of a data pipeline: sources flow through Airflow and dbt into a galaxy schema and Power BI dashboards"><svg></svg></div>
   <div class="cap"><span>How I build: raw data in, trusted dashboards out.</span><span>Click a stage to jump to the project that uses it.</span></div>
 </div></header>
 
@@ -228,16 +228,16 @@ const V={
   pitch:"I turn messy business data into dashboards people trust: clean models, sharp DAX measures and KPI pages designed for the person reading them, from banking risk and KYC to sales pipelines."}};
 const P=[
  {id:"mortrack",t:"MorTrack",s:"End-to-end finance data platform",when:"2026 to now",who:"Personal project",
-  flow:["Bank transactions","Airflow + Docker (CeleryExecutor)","dbt staging → marts, with tests","Star schema on Supabase/PostgreSQL","FastAPI + React app","Power BI · 4 pages"],
-  de:["Designed a dimensional warehouse of fact and dimension tables for financial transactions.","Built layered dbt pipelines with automated schema and data-quality tests.","Orchestrated dbt runs with Apache Airflow and Docker Compose on CeleryExecutor.","Migrated the app database to Supabase without losing transaction history."],
-  bi:["Built a 4-page Power BI dashboard with DAX KPIs on spending patterns, cash-flow trends and budget variance.","Modelled the data as a star schema with dbt transformations and data-quality tests.","Automated refreshes with Airflow and Docker so reports stay consistent.","Shipped a full-stack React + FastAPI + Supabase app around it."],
+  flow:["Bank transactions","Airflow + Docker (CeleryExecutor)","dbt staging → marts, with tests","Galaxy schema on Supabase/PostgreSQL","FastAPI + React app","Power BI · 4 pages"],
+  de:["Designed a galaxy-schema warehouse: several fact tables sharing conformed dimensions, for financial transactions.","Built layered dbt pipelines with automated schema and data-quality tests.","Orchestrated dbt runs with Apache Airflow and Docker Compose on CeleryExecutor.","Migrated the app database to Supabase without losing transaction history."],
+  bi:["Built a 4-page Power BI dashboard with DAX KPIs on spending patterns, cash-flow trends and budget variance.","Modelled the data as a galaxy schema (multiple fact tables, shared dimensions) with dbt transformations and data-quality tests.","Automated refreshes with Airflow and Docker so reports stay consistent.","Shipped a full-stack React + FastAPI + Supabase app around it."],
   tags:["dbt","Airflow","PostgreSQL","Supabase","Docker","FastAPI","React","Power BI"],
   links:[["Open the live app","https://mortrack.vercel.app/"],["Code on GitHub","https://github.com/MortadhaHM/followApp"]],
   shots:["Power BI overview: income, spending and savings at a glance","Categories: where the money goes","Time patterns: which days and weeks you spend most","The MorTrack web app: logging transactions","Web app sign-in, dark theme"]},
  {id:"smartscout",t:"SmartScout",s:"BI, data and MLOps platform",when:"2025 to 2026",who:"Team project · 6 members",
-  flow:["Multi-source data","Talend ETL","Airflow orchestration","PostgreSQL warehouse","MLflow model tracking","Power BI · 3 decision-maker views"],
-  de:["Designed the PostgreSQL data warehouse and built multi-source Talend ETL pipelines, orchestrated with Airflow.","Integrated backend services with FastAPI and Docker, automated workflows with n8n.","Built the MLflow interface that tracks the team's models, metrics and experiments."],
-  bi:["Built Power BI dashboards with strategic KPIs tailored to three decision-maker profiles.","Designed the PostgreSQL warehouse and the Talend ETL feeding it, orchestrated with Airflow.","Built the MLflow interface presenting the models' evaluation metrics."],
+  flow:["Multi-source data","Talend ETL","Airflow orchestration","PostgreSQL galaxy schema","MLflow model tracking","Power BI · 3 decision-maker views"],
+  de:["Designed the PostgreSQL galaxy-schema data warehouse (several fact tables sharing dimensions) and built multi-source Talend ETL pipelines, orchestrated with Airflow.","Integrated backend services with FastAPI and Docker, automated workflows with n8n.","Built the MLflow interface that tracks the team's models, metrics and experiments."],
+  bi:["Built Power BI dashboards with strategic KPIs tailored to three decision-maker profiles.","Designed the PostgreSQL galaxy-schema warehouse and the Talend ETL feeding it, orchestrated with Airflow.","Built the MLflow interface presenting the models' evaluation metrics."],
   tags:["Talend","Airflow","PostgreSQL","MLflow","FastAPI","Docker","n8n","Power BI"],
   links:[["Team repository on GitHub","https://github.com/MedDhiaChaabene/Esprit-PABI-4ERPBI2-2526-SmartScout"]],
   shots:["Treasurer view: budget, expenses and top activities","Decisions and forecast: action plan with projected impact","Chief of group view: units, members and activities by season","Unit leader view: participation, fidelity and gender parity","Members and leaders overview"]},
@@ -255,7 +255,7 @@ const P=[
   tags:["SQL Server","SSIS","SSAS","Power BI","Excel"]}];
 const S=[
  ["dim_pipelines",["SQL","dbt","Apache Airflow","Talend","SSIS","ETL/ELT","Data quality tests"]],
- ["dim_modelling",["Dimensional modelling","Star schema","Data warehousing","SSAS/OLAP"]],
+ ["dim_modelling",["Dimensional modelling","Star & galaxy schemas","Data warehousing","SSAS/OLAP"]],
  ["dim_databases",["PostgreSQL","SQL Server","Oracle","MySQL","Supabase"]],
  ["dim_bi",["Power BI","DAX","Power Query","KPI design","Excel"]],
  ["fact_mortadha","I model data the way I'd model a business: one clear fact, clean dimensions, tested joins."],
@@ -312,7 +312,7 @@ document.getElementById("lang").innerHTML=L.map(([n,l,w])=>`<div><span>${n}</spa
 const dag=document.getElementById("dag"),ds=dag.querySelector("svg");
 const N=[{c:0,r:0,t:"Bank & ERP data",to:"bhbank"},{c:0,r:1,t:"APIs & files",to:"price"},{c:0,r:2,t:"Transactions",to:"mortrack"},
  {c:1,r:.5,t:"Talend / SSIS",to:"smartscout"},{c:1,r:1.5,t:"Airflow",to:"mortrack"},
- {c:2,r:1,t:"dbt + tests",to:"mortrack"},{c:3,r:1,t:"Star schema",to:"smartscout"},{c:4,r:1,t:"Power BI",to:"bhbank"}];
+ {c:2,r:1,t:"dbt + tests",to:"mortrack"},{c:3,r:1,t:"Galaxy schema",to:"smartscout"},{c:4,r:1,t:"Power BI",to:"bhbank"}];
 const Ed=[[0,3],[1,3],[1,4],[2,4],[3,6],[4,5],[5,6],[6,7]];
 let raf;
 const drawDag=()=>{const W=dag.clientWidth,H=dag.clientHeight,small=W<620;
