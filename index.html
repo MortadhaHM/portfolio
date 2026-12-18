@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mortadha Houimeli · Data Engineer & BI</title>
+<title>Mortadha Houimeli · Data & AI Engineer</title>
 <meta name="claude:search" content="A one-page personal portfolio for a data engineering and business intelligence student looking for a six-month internship in Europe. Visitors switch between a Data Engineer and a Data Analyst/BI view, read project case studies, browse skills drawn as a star schema, and download a CV. Deep blue bands, white panels and a magenta accent, with an animated data pipeline in the header.">
-<meta name="description" content="Mortadha Houimeli: final-year ERP-BI engineering student at ESPRIT. Data Engineer / Data Analyst-BI, 6-month internship from January 2027, open to relocation across Europe.">
+<meta name="description" content="Mortadha Houimeli: final-year ERP-BI engineering student at ESPRIT. Data & AI Engineer / Data Analyst-BI, 6-month internship from January 2027.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;900&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -149,11 +149,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 <header class="band hero" id="top"><div class="wrap">
   <div class="chip"><b></b>Open to a 6-month internship · from January 2027 · Anywhere in Europe</div>
-  <h1>Mortadha Houimeli<span id="role">Data Engineer · end-of-studies internship</span></h1>
+  <h1>Mortadha Houimeli<span id="role">Data & AI Engineer · end-of-studies internship</span></h1>
   <div class="hgrid">
     <div>
       <div class="seg" role="group" aria-label="Choose a profile">
-        <button type="button" data-v="de" aria-pressed="true">Data Engineer</button>
+        <button type="button" data-v="de" aria-pressed="true">Data & AI Engineer</button>
         <button type="button" data-v="bi" aria-pressed="false">Data Analyst / BI</button>
       </div>
       <p class="pitch" id="pitch"></p>
@@ -165,7 +165,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <ul class="facts">
       <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#e0115f" stroke-width="2"/></svg>Final-year engineering student, ERP-BI, ESPRIT Tunis</li>
       <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#e0115f" stroke-width="2"/></svg>English B2 · French B2 · German A1 · Arabic native</li>
-      <li><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="#e0115f" stroke-width="2"/></svg>Willing to relocate anywhere in Europe</li>
     </ul>
   </div>
   <div class="dag" id="dag" aria-label="Diagram of a data pipeline: sources flow through Airflow and dbt into a galaxy schema and Power BI dashboards"><svg></svg></div>
@@ -212,7 +211,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
     <a href="tel:+21694869027"><small>Phone / WhatsApp</small><b>+216 94 869 027</b></a>
   </div>
   <div class="ctas" style="margin-top:28px">
-    <a class="btn p" href="Mortadha_Houimeli_CV_Data_Engineer.pdf" target="_blank" rel="noopener">CV · Data Engineer (PDF)</a>
+    <a class="btn p" href="Mortadha_Houimeli_CV_Data_Engineer.pdf" target="_blank" rel="noopener">CV · Data & AI Engineer (PDF)</a>
     <a class="btn o" href="Mortadha_Houimeli_CV_Data_Analyst_BI.pdf" target="_blank" rel="noopener">CV · Data Analyst / BI (PDF)</a>
   </div>
 </div></section>
@@ -222,18 +221,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <script>
 {
 const V={
- de:{role:"Data Engineer · end-of-studies internship",cv:"Mortadha_Houimeli_CV_Data_Engineer.pdf",
-  pitch:"I design dimensional warehouses and build the pipelines that feed them: dbt models with tests, Airflow orchestration in Docker, and FastAPI services, all the way to the Power BI report a manager actually opens."},
+ de:{role:"Data & AI Engineer · end-of-studies internship",cv:"Mortadha_Houimeli_CV_Data_Engineer.pdf",
+  pitch:"I design dimensional warehouses and build the pipelines that feed them: dbt models with tests, Airflow orchestration in Docker, and FastAPI services, all the way to the Power BI report a manager actually opens. Now also LLM features: a tool-calling assistant with RAG on pgvector, live in my finance app."},
  bi:{role:"Data Analyst & BI · end-of-studies internship",cv:"Mortadha_Houimeli_CV_Data_Analyst_BI.pdf",
   pitch:"I turn messy business data into dashboards people trust: clean models, sharp DAX measures and KPI pages designed for the person reading them, from banking risk and KYC to sales pipelines."}};
 const P=[
- {id:"mortrack",t:"MorTrack",s:"End-to-end finance data platform",when:"2026 to now",who:"Personal project",
-  flow:["Bank transactions","Airflow + Docker (CeleryExecutor)","dbt staging → marts, with tests","Galaxy schema on Supabase/PostgreSQL","FastAPI + React app","Power BI · 4 pages"],
-  de:["Designed a galaxy-schema warehouse: several fact tables sharing conformed dimensions, for financial transactions.","Built layered dbt pipelines with automated schema and data-quality tests.","Orchestrated dbt runs with Apache Airflow and Docker Compose on CeleryExecutor.","Migrated the app database to Supabase without losing transaction history."],
-  bi:["Built a 4-page Power BI dashboard with DAX KPIs on spending patterns, cash-flow trends and budget variance.","Modelled the data as a galaxy schema (multiple fact tables, shared dimensions) with dbt transformations and data-quality tests.","Automated refreshes with Airflow and Docker so reports stay consistent.","Shipped a full-stack React + FastAPI + Supabase app around it."],
-  tags:["dbt","Airflow","PostgreSQL","Supabase","Docker","FastAPI","React","Power BI"],
-  links:[["Open the live app","https://mortrack.vercel.app/"],["Code on GitHub","https://github.com/MortadhaHM/followApp"]],
-  shots:["Power BI overview: income, spending and savings at a glance","Categories: where the money goes","Time patterns: which days and weeks you spend most","The MorTrack web app: logging transactions","Web app sign-in, dark theme"]},
+ {id:"mortrack",t:"MorTrack",s:"End-to-end finance data & AI platform",when:"2026 to now",who:"Personal project",
+  flow:["Bank transactions","Airflow + Docker (CeleryExecutor)","dbt staging → marts, with tests","Galaxy schema on Supabase/PostgreSQL","FastAPI + React app","Ask MorTrack: LLM agent + RAG on pgvector","Power BI · 4 pages"],
+  de:["Designed a galaxy-schema warehouse: several fact tables sharing conformed dimensions, for financial transactions.","Built layered dbt pipelines with automated schema and data-quality tests.","Orchestrated dbt runs with Apache Airflow and Docker Compose on CeleryExecutor.","Migrated the app database to Supabase without losing transaction history.","Built Ask MorTrack, a live LLM assistant: a Gemini tool-calling agent over 6 read-only, user-scoped SQL tools, plus RAG semantic search on transaction embeddings in pgvector (HNSW index), with prompt-injection guardrails and pytest tests."],
+  bi:["Built a 4-page Power BI dashboard with DAX KPIs on spending patterns, cash-flow trends and budget variance.","Modelled the data as a galaxy schema (multiple fact tables, shared dimensions) with dbt transformations and data-quality tests.","Automated refreshes with Airflow and Docker so reports stay consistent.","Shipped a full-stack React + FastAPI + Supabase app around it.","Added Ask MorTrack, an LLM assistant that answers spending questions in plain language with exact numbers from SQL tools, and finds vague matches with RAG search."],
+  tags:["dbt","Airflow","PostgreSQL","Supabase","Docker","FastAPI","React","Power BI","Gemini API","pgvector","RAG"],
+  links:[["Open the live app","https://mortrack.vercel.app/"],["Code on GitHub","https://github.com/MortadhaHM/followApp"],["Ask MorTrack docs","https://github.com/MortadhaHM/followApp/blob/main/docs/ASK_MORTRACK.md"]],
+  shots:["Power BI overview: income, spending and savings at a glance","Categories: where the money goes","Time patterns: which days and weeks you spend most","The MorTrack web app: logging transactions","Web app sign-in, dark theme","Ask MorTrack: plain-language questions answered from SQL tools and RAG search (test data)"]},
  {id:"smartscout",t:"SmartScout",s:"BI, data and MLOps platform",when:"2025 to 2026",who:"Team project · 6 members",
   flow:["Multi-source data","Talend ETL","Airflow orchestration","PostgreSQL galaxy schema","MLflow model tracking","Power BI · 3 decision-maker views"],
   de:["Designed the PostgreSQL galaxy-schema data warehouse (several fact tables sharing dimensions) and built multi-source Talend ETL pipelines, orchestrated with Airflow.","Integrated backend services with FastAPI and Docker, automated workflows with n8n.","Built the MLflow interface that tracks the team's models, metrics and experiments."],
@@ -261,7 +260,7 @@ const S=[
  ["fact_mortadha","I model data the way I'd model a business: one clear fact, clean dimensions, tested joins."],
  ["dim_code",["Python (pandas)","FastAPI","REST APIs","Node.js","React","Angular"]],
  ["dim_devops",["Docker","Docker Compose","Git/GitHub","Linux/Bash","n8n"]],
- ["dim_ml_ai",["MLflow","scikit-learn","LLMs, embeddings, RAG (foundations)"]],
+ ["dim_ml_ai",["LLM tool calling (AI agents)","RAG & embeddings","pgvector (HNSW)","Gemini API · OpenAI SDK","pytest","MLflow","scikit-learn"]],
  ["dim_domains",["Banking: KYC, risk, compliance","CRM analytics (Salesforce)","Personal finance"]]];
 const E=[
  {w:"Jul to Aug 2026",t:"Data & Full-Stack Development Intern",o:"BH Bank · Tunis",b:["Generated 100K+ synthetic banking records across four linked datasets (KYC, security, alerts, risk).","Built the Power BI data model and 20+ DAX measures for compliance, security and risk KPIs.","Delivered a 5-page dashboard embedded in an Angular/Node.js application."]},
