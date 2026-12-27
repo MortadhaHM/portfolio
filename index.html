@@ -138,8 +138,8 @@ dialog button{position:fixed;top:14px;right:14px;width:44px;height:44px;border-r
 .cgrid small{display:block;color:#9fb0dc;font-size:13px;margin-bottom:6px}.cgrid b{overflow-wrap:anywhere}
 footer{background:var(--blue2);color:#8e9cc4;font-size:14px;border-top:1px solid rgba(255,255,255,.1);padding:22px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:900px){.hgrid,.card .row,.card.has{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.edu{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.who img{width:260px}}
-@media(max-width:640px){.star{grid-template-columns:minmax(0,1fr)}.star svg.lines{display:none}.tbl.fact{order:-1}.tl article{grid-template-columns:20px minmax(0,1fr)}.tl .when{grid-column:2;text-align:left;order:-1}.tl .dot{grid-row:1/3;grid-column:1}.tl .dot::before{left:2px}.tl .dot::after{left:8px}.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.hgrid,.card .row,.card.has{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.figs div:nth-child(3){border:0}.figs div:nth-child(n+3){border-top:1px solid var(--line)}.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.edu{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}.who{order:-1;border-bottom:1px solid rgba(255,255,255,.14)}.who::before{left:calc(50% - 170px);right:calc(50% - 170px)}.who img{width:260px;margin-bottom:0}}
+@media(max-width:640px){.star{grid-template-columns:minmax(0,1fr)}.star svg.lines{display:none}.tbl.fact{order:-1}.tl article{grid-template-columns:20px minmax(0,1fr)}.tl .when{grid-column:2;text-align:left;order:-1}.tl .dot{grid-row:1/3;grid-column:1}.tl .dot::before{left:2px}.tl .dot::after{left:8px}.cgrid{grid-template-columns:minmax(0,1fr)}nav .wrap{flex-wrap:nowrap;gap:10px}.logo{font-size:18px;white-space:nowrap}nav .btn{min-height:44px;padding:0 16px;font-size:14px;white-space:nowrap}.hero{padding-top:28px}.chip{font-size:clamp(11.5px,3.25vw,14px);gap:8px;padding:6px 12px}.hero h1{margin-top:16px}.seg{display:flex}.seg button{flex:1;padding:0 8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -152,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 
 <header class="band hero" id="top"><div class="wrap">
   <div class="chip"><b></b>Open to a 6-month internship · from January 2027</div>
-  <h1>Mortadha Houimeli<span id="role">Data & AI Engineer · end-of-studies internship</span></h1>
+  <h1>Mortadha Houimeli<span id="role">Data & AI Engineer · end-&NoBreak;of-&NoBreak;studies internship</span></h1>
   <div class="hgrid">
     <div>
       <div class="seg" role="group" aria-label="Choose a profile">
@@ -225,9 +225,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 <script>
 {
 const V={
- de:{role:"Data & AI Engineer · end-of-studies internship",cv:"Mortadha_Houimeli_CV_Data_Engineer.pdf",
+ de:{role:"Data & AI Engineer · end-\u2060of-\u2060studies internship",cv:"Mortadha_Houimeli_CV_Data_Engineer.pdf",
   pitch:"I design dimensional warehouses and build the pipelines that feed them: dbt models with tests, Airflow orchestration in Docker, and FastAPI services, all the way to the Power BI report a manager actually opens. Now also LLM features: a tool-calling assistant with RAG on pgvector, live in my finance app."},
- bi:{role:"Data Analyst & BI · end-of-studies internship",cv:"Mortadha_Houimeli_CV_Data_Analyst_BI.pdf",
+ bi:{role:"Data Analyst & BI · end-\u2060of-\u2060studies internship",cv:"Mortadha_Houimeli_CV_Data_Analyst_BI.pdf",
   pitch:"I turn messy business data into dashboards people trust: clean models, sharp DAX measures and KPI pages designed for the person reading them, from banking risk and KYC to sales pipelines."}};
 const P=[
  {id:"mortrack",t:"MorTrack",s:"End-to-end finance data & AI platform",when:"2026 to now",who:"Personal project",
